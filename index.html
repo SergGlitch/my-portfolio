@@ -1310,14 +1310,15 @@
 
     <div class="heat">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://ghchart.rshah.org/2f81f7/SergGlitch" alt=""/>
+        <source media="(prefers-color-scheme: dark)" srcset="https://ghchart.rshah.org/2f81f7/SergGlitch" alt="" />
         <img src="https://ghchart.rshah.org/40c463/SergGlitch" loading="lazy" />
       </picture>
     </div>
 
 
     <!-- TODO: replace "#" with real links -->
-    <div class="bt"><a href="https://github.com/SergGlitch">GitHub Profile ↗</a><a href="https://github.com/SergGlitch?tab=stars>stars ↗</a></div>
+    <div class="bt"><a href="https://github.com/SergGlitch">GitHub Profile ↗</a><a
+        href="https://github.com/SergGlitch?tab=stars">Stars ↗</a></div>
   </section>
 
   <!-- CONTACT -->
@@ -1369,41 +1370,41 @@
       universityLogo: "",   // round logo in the Education block
 
       skills: [
-        { name: "HTML", icon: "../assets/HTML.png" },
-        { name: "CSS", icon: "../assets/CSS.png" },
-        { name: "JS", icon: "../assets/JS.png" },
-        { name: "Figma", icon: "../assets/Figma.png" },
-        { name: "Git", icon: "../assets/Git.png" },
-        { name: "GitHub", icon: "../assets/GitHub.png" },
-        { name: "VS Code", icon: "../assets/vscode.png" },
-        { name: "Canva", icon: "../assets/Canva.png" },
-        { name: "React", icon: "../assets/React.png" },
-        { name: "Next.js", icon: "../assets/Nextjs.png" },
-        { name: "Obsidian", icon: "../assets/Obsidian.png" },
-        { name: "MagicaVoxel", icon: "../assets/MV.png" }
+        {name: "HTML", icon: "assets/HTML.png"},
+        {name: "CSS", icon: "assets/CSS.png"},
+        {name: "JS", icon: "assets/JS.png"},
+        {name: "Figma", icon: "assets/figma.png"},
+        {name: "Git", icon: "assets/Git.png"},
+        {name: "GitHub", icon: "assets/GitHub.png"},
+        {name: "VS Code", icon: "assets/vscode.png"},
+        {name: "Canva", icon: "assets/canva.png"},
+        {name: "React", icon: "assets/React.png"},
+        {name: "Next.js", icon: "assets/Nextjs.png"},
+        {name: "Obsidian", icon: "assets/Obsidian.png"},
+        {name: "MagicaVoxel", icon: "assets/MV.png"}
       ],
 
       // "Experience with AI" chips
       aiTools: [
-        { name: "Gemini", icon: "../assets/Gemini.png" },
-        { name: "ChatGPT", icon: "../assets/ChatGPT.png" },
-        { name: "Claude AI", icon: "../assets/ClaudeAI.png" },
-        { name: "Cursor", icon: "../assets/Cursor.png" },
-        { name: "DeepSeek", icon: "../assets/DeepSeek.png" },
-        { name: "Alice AI", icon: "../assets/AlisaAI.png" }
+        {name: "Gemini", icon: "assets/Gemini.png"},
+        {name: "ChatGPT", icon: "assets/ChatGPT.png"},
+        {name: "Claude AI", icon: "assets/ClaudeAI.png"},
+        {name: "Cursor", icon: "assets/Cursor.png"},
+        {name: "DeepSeek", icon: "assets/DeepSeek.png"},
+        {name: "Alice AI", icon: "assets/AlisaAI.png"}
       ],
 
       // Project cards. `image` is the card cover, e.g. "img/project-1.jpg"
       projects: [
         {
           image: "",
-          en: { title: "Project one", award: "Finalist", text: "Short description of your first project or award goes here." },
-          ru: { title: "Проект первый", award: "Финалист", text: "Здесь будет описание вашего первого проекта или награды." }
+          en: {title: "Project one", award: "Finalist", text: "Short description of your first project or award goes here."},
+          ru: {title: "Проект первый", award: "Финалист", text: "Здесь будет описание вашего первого проекта или награды."}
         },
         {
           image: "",
-          en: { title: "Project two", award: "Winner", text: "Short description of your second project goes here." },
-          ru: { title: "Проект второй", award: "Победитель", text: "Здесь будет описание второго проекта." }
+          en: {title: "Project two", award: "Winner", text: "Short description of your second project goes here."},
+          ru: {title: "Проект второй", award: "Победитель", text: "Здесь будет описание второго проекта."}
         },
         {
           image: "",
@@ -1528,7 +1529,7 @@
     try {
       const saved = localStorage.getItem("lang");
       if (I18N[saved]) lang = saved;
-    } catch (e) { /* storage unavailable */ }
+    } catch (e) { /* storage unavailable */}
 
     /* ---------- Static content from CONFIG ---------- */
     function renderStaticContent() {
@@ -1544,11 +1545,11 @@
       const img = (icon) => (icon ? `<img src="${icon}" alt="" loading="lazy">` : "");
 
       $("#skills-grid").innerHTML = CONFIG.skills
-        .map(({ name, icon }) => `<div><em${icon ? ' class="filled"' : ""}>${img(icon)}</em>${name}</div>`)
+        .map(({name, icon}) => `<div><em${icon ? ' class="filled"' : ""}>${img(icon)}</em>${name}</div>`)
         .join("");
 
       $("#ai-tools").innerHTML = CONFIG.aiTools
-        .map(({ name, icon }) => `<span>${img(icon)}${name}</span>`)
+        .map(({name, icon}) => `<span>${img(icon)}${name}</span>`)
         .join("");
     }
 
@@ -1587,7 +1588,7 @@
           : `translate(${-depth * 18}px, ${-depth * 6}px) rotate(${-depth * 2}deg)`;
       });
 
-      const { title, award, text } = CONFIG.projects[current][lang];
+      const {title, award, text} = CONFIG.projects[current][lang];
       $("#project-title").innerHTML = `${title}<span class="dot">.</span>`;
       $("#project-award").textContent = award;
       $("#project-text").textContent = text;
@@ -1600,7 +1601,7 @@
 
     function endDrag() {
       if (!drag) return;
-      const { card, dx } = drag;
+      const {card, dx} = drag;
       drag = null;
       card.classList.remove("dragging");
 
@@ -1627,9 +1628,9 @@
     stack.addEventListener("pointerdown", (e) => {
       const card = e.target.closest(".sc");
       if (animating || !card || Number(card.dataset.card) !== current) return;
-      drag = { card, startX: e.clientX, dx: 0 };
+      drag = {card, startX: e.clientX, dx: 0};
       card.classList.add("dragging");
-      try { card.setPointerCapture(e.pointerId) } catch (err) { /* ignore */ }
+      try {card.setPointerCapture(e.pointerId)} catch (err) { /* ignore */}
     });
     stack.addEventListener("pointermove", (e) => {
       if (!drag) return;
@@ -1652,7 +1653,7 @@
         btn.classList.toggle("on", btn.dataset.l === next);
       });
 
-      try { localStorage.setItem("lang", next) } catch (e) { /* storage unavailable */ }
+      try {localStorage.setItem("lang", next)} catch (e) { /* storage unavailable */}
       renderProjects();
     }
 
@@ -1666,7 +1667,7 @@
       const button = e.currentTarget;
       navigator.clipboard?.writeText($("#mail").textContent).catch(() => { });
       button.textContent = I18N[lang].copied;
-      setTimeout(() => { button.textContent = I18N[lang].copyEmail }, 1500);
+      setTimeout(() => {button.textContent = I18N[lang].copyEmail}, 1500);
     });
 
     /* Placeholder links (href="#") should not jump to the top */
@@ -1691,7 +1692,7 @@
         canvas.height = h * ratio;
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-        drops = Array.from({ length: Math.floor(w / 4) }, () => ({
+        drops = Array.from({length: Math.floor(w / 4)}, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
           speed: .15 + Math.random() * .5,
